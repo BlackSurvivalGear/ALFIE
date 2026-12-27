@@ -67,6 +67,14 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(page.elements["studio-canvas"][1]["width"], "768")
         self.assertIn("./creative-studio.js", page.assets)
         self.assertLess(html.index('id="discover"'), html.index('id="creative-studio"'))
+    def test_world_builder_is_inside_locked_activity_centre(self):
+        html = (ROOT / "index.html").read_text()
+        page = Page()
+        page.feed(html)
+        self.assertIn("hidden", page.elements["world-builder"][1])
+        self.assertEqual(page.elements["open-world-builder"][0], "button")
+        self.assertIn("./world-builder.js", page.assets)
+        self.assertLess(html.index('id="discover"'), html.index('id="world-builder"'))
     def test_logo_and_reduced_motion(self):
         data = (ROOT / "LOGO.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
