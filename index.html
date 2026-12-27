@@ -11,6 +11,7 @@
   <script src="./gate.js" defer></script>
   <script src="./number-lab.js" defer></script>
   <script src="./creative-studio.js" defer></script>
+  <script src="./world-builder.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +57,7 @@
         <div class="zones">
           <article><span class="symbol" aria-hidden="true">∑</span><h3>Number Lab</h3><p>Explore patterns, puzzles and mathematical wonders.</p><button id="open-number-lab" class="zone-open" type="button">Open Number Lab <span aria-hidden="true">→</span></button></article>
           <article><span class="symbol" aria-hidden="true">✎</span><h3>Creative Studio</h3><p>Draw, design and turn your ideas into pictures.</p><button id="open-creative-studio" class="zone-open" type="button">Open Creative Studio <span aria-hidden="true">→</span></button></article>
-          <article><span class="symbol" aria-hidden="true">▦</span><h3>World Builder</h3><p>Plan, organise and create your own world.</p><small>Coming soon</small></article>
+          <article><span class="symbol" aria-hidden="true">▦</span><h3>World Builder</h3><p>Plan, organise and create your own world.</p><button id="open-world-builder" class="zone-open" type="button">Open World Builder <span aria-hidden="true">→</span></button></article>
           <article><span class="symbol" aria-hidden="true">Aa</span><h3>Writer's Workshop</h3><p>Invent stories and bring them to life with words.</p><small>Coming soon</small></article>
         </div>
       </div>
@@ -164,6 +165,39 @@
               <p id="studio-status" role="status" aria-live="polite">Your drawing stays here while this page is open.</p>
               <button type="button" id="studio-save" class="enter">Save picture <span aria-hidden="true">↓</span></button>
             </div>
+          </div>
+        </div>
+      </section>
+      <section id="world-builder" class="world-builder" aria-labelledby="world-title" hidden>
+        <button type="button" class="back lab-back" id="close-world-builder">← All activities</button>
+        <div class="world-header">
+          <div><h2 id="world-title" tabindex="-1">World Builder</h2><p>Design a city. Plan its transport, homes and services.</p></div>
+          <label for="world-name">City name <input id="world-name" maxlength="40" value="Alfie City" autocomplete="off"></label>
+        </div>
+        <div class="world-stats" aria-label="City statistics">
+          <div><strong id="world-budget">3000</strong><span>Credits available</span></div>
+          <div><strong id="world-residents">0</strong><span>Housing capacity</span></div>
+          <div><strong id="world-roads">0</strong><span>Road tiles</span></div>
+          <div><strong id="world-rails">0</strong><span>Railway tiles</span></div>
+          <div><strong id="world-services">0</strong><span>Public facilities</span></div>
+        </div>
+        <div class="world-workspace">
+          <aside class="world-tools" aria-label="Building tools">
+            <h3>Build your city</h3>
+            <div id="world-tools" class="world-tool-list"></div>
+            <p class="world-tip">Select a tool, then select a square on the map. Removing a tile returns its credits.</p>
+          </aside>
+          <div class="world-board">
+            <div class="world-board-bar">
+              <div><strong id="world-map-name">Alfie City</strong><span>12 × 8 planning grid</span></div>
+              <div class="world-actions">
+                <button id="world-undo" type="button" class="lab-secondary" disabled>↶ Undo</button>
+                <button id="world-reset" type="button" class="lab-secondary">Clear city</button>
+                <button id="world-export" type="button" class="enter">Save plan ↓</button>
+              </div>
+            </div>
+            <div class="world-map-scroll"><div id="world-map" class="world-map" role="group" aria-label="City map, 12 columns and 8 rows"></div></div>
+            <p id="world-status" class="world-status" role="status" aria-live="polite">Choose a building tool to begin.</p>
           </div>
         </div>
       </section>
