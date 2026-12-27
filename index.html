@@ -9,6 +9,7 @@
   <link rel="icon" href="./LOGO.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script src="./gate.js" defer></script>
+  <script src="./number-lab.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,16 +47,64 @@
       </div>
       <div class="hero-footer"><span>IMAGINATION HAS NO LIMITS</span><span aria-hidden="true">✦</span></div>
     </section>
-    <section id="discover" class="discover" aria-labelledby="discover-title" hidden>
+    <section id="discover" class="discover" aria-label="Activity centre" hidden>
       <a class="back" id="back-home" href="#home">← Back to the entrance</a>
-      <h2 id="discover-title" tabindex="-1">Where will curiosity take you?</h2>
-      <p>These are the first places we plan to build in your world.</p>
-      <div class="zones">
-        <article><span class="symbol" aria-hidden="true">∑</span><h3>Number Lab</h3><p>Explore patterns, puzzles and mathematical wonders.</p><small>Coming soon</small></article>
-        <article><span class="symbol" aria-hidden="true">✎</span><h3>Creative Studio</h3><p>Draw, design and turn your ideas into pictures.</p><small>Coming soon</small></article>
-        <article><span class="symbol" aria-hidden="true">▦</span><h3>World Builder</h3><p>Plan, organise and create your own world.</p><small>Coming soon</small></article>
-        <article><span class="symbol" aria-hidden="true">Aa</span><h3>Writer's Workshop</h3><p>Invent stories and bring them to life with words.</p><small>Coming soon</small></article>
+      <div id="activity-overview">
+        <h2 id="discover-title" tabindex="-1">Where will curiosity take you?</h2>
+        <p>Choose an activity to explore.</p>
+        <div class="zones">
+          <article><span class="symbol" aria-hidden="true">∑</span><h3>Number Lab</h3><p>Explore patterns, puzzles and mathematical wonders.</p><button id="open-number-lab" class="zone-open" type="button">Open Number Lab <span aria-hidden="true">→</span></button></article>
+          <article><span class="symbol" aria-hidden="true">✎</span><h3>Creative Studio</h3><p>Draw, design and turn your ideas into pictures.</p><small>Coming soon</small></article>
+          <article><span class="symbol" aria-hidden="true">▦</span><h3>World Builder</h3><p>Plan, organise and create your own world.</p><small>Coming soon</small></article>
+          <article><span class="symbol" aria-hidden="true">Aa</span><h3>Writer's Workshop</h3><p>Invent stories and bring them to life with words.</p><small>Coming soon</small></article>
+        </div>
       </div>
+      <section id="number-lab" class="number-lab" aria-labelledby="lab-title" hidden>
+        <button type="button" class="back lab-back" id="close-number-lab">← All activities</button>
+        <div class="lab-header">
+          <div>
+            <h2 id="lab-title" tabindex="-1">Number Lab</h2>
+            <p>Find patterns, crack puzzles and explore numbers at your own pace.</p>
+          </div>
+          <div class="lab-progress"><span id="lab-solved" aria-live="polite">0</span><span>Unique puzzles solved</span></div>
+        </div>
+        <div class="lab-controls">
+          <label for="lab-mode">Activity
+            <select id="lab-mode">
+              <option value="patterns">Number patterns</option>
+              <option value="arithmetic">Maths challenges</option>
+              <option value="logic">Logic puzzles</option>
+              <option value="magic">Magic squares</option>
+            </select>
+          </label>
+          <label for="lab-level">Difficulty
+            <select id="lab-level">
+              <option value="starter">Starter</option>
+              <option value="challenge">Challenge</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </label>
+        </div>
+        <div class="lab-challenge">
+          <p id="lab-position" class="lab-position"></p>
+          <h3 id="lab-prompt"></h3>
+          <p id="lab-expression" class="lab-expression" hidden></p>
+          <table id="lab-grid" class="lab-grid" aria-label="Magic square" hidden><tbody id="lab-grid-body"></tbody></table>
+          <form id="lab-form" class="lab-form" novalidate>
+            <label for="lab-answer">Your answer</label>
+            <div class="lab-answer-row">
+              <input id="lab-answer" type="text" inputmode="numeric" autocomplete="off" aria-describedby="lab-feedback">
+              <button type="submit" id="lab-check" class="enter">Check answer</button>
+            </div>
+          </form>
+          <p id="lab-feedback" class="lab-feedback" role="status" aria-live="polite"></p>
+          <p id="lab-hint-text" class="lab-hint" hidden></p>
+          <div class="lab-actions">
+            <button type="button" class="lab-secondary" id="lab-hint" aria-controls="lab-hint-text" aria-expanded="false">Show hint</button>
+            <button type="button" class="lab-secondary" id="lab-next">Next puzzle <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 </body>
