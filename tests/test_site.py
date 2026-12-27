@@ -48,6 +48,15 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(page.elements["open-gate"][0], "button")
         self.assertIn("./gate.js", page.assets)
         self.assertNotIn("#discover", page.links)
+    def test_number_lab_is_inside_the_locked_activity_centre(self):
+        html = (ROOT / "index.html").read_text()
+        page = Page()
+        page.feed(html)
+        self.assertIn("hidden", page.elements["number-lab"][1])
+        self.assertEqual(page.elements["open-number-lab"][0], "button")
+        self.assertIn("./number-lab.js", page.assets)
+        self.assertLess(html.index('id="discover"'), html.index('id="number-lab"'))
+        self.assertIn('id="lab-grid-body"', html)
     def test_logo_and_reduced_motion(self):
         data = (ROOT / "LOGO.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")

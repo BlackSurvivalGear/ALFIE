@@ -13,3 +13,5 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Validate novelty password gate
         run: node --test tests/gate.test.cjs
+      - name: Validate Number Lab puzzles and navigation
+        run: node --test tests/number-lab.test.cjs
