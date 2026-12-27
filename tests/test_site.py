@@ -57,6 +57,16 @@ class SiteTests(unittest.TestCase):
         self.assertIn("./number-lab.js", page.assets)
         self.assertLess(html.index('id="discover"'), html.index('id="number-lab"'))
         self.assertIn('id="lab-grid-body"', html)
+    def test_creative_studio_is_hidden_inside_activity_centre(self):
+        html = (ROOT / "index.html").read_text()
+        page = Page()
+        page.feed(html)
+        self.assertIn("hidden", page.elements["creative-studio"][1])
+        self.assertEqual(page.elements["open-creative-studio"][0], "button")
+        self.assertEqual(page.elements["studio-canvas"][0], "canvas")
+        self.assertEqual(page.elements["studio-canvas"][1]["width"], "768")
+        self.assertIn("./creative-studio.js", page.assets)
+        self.assertLess(html.index('id="discover"'), html.index('id="creative-studio"'))
     def test_logo_and_reduced_motion(self):
         data = (ROOT / "LOGO.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
