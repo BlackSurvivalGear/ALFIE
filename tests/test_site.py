@@ -10,17 +10,21 @@ class Page(HTMLParser):
         super().__init__()
         self.ids, self.links, self.assets = set(), [], []
         self.duplicate_ids = []
+        self.elements = {}
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
             if attrs["id"] in self.ids:
                 self.duplicate_ids.append(attrs["id"])
             self.ids.add(attrs["id"])
+            self.elements[attrs["id"]] = (tag, attrs)
         if tag == "a":
             self.links.append(attrs.get("href", ""))
         if tag == "img":
             self.assets.append(attrs["src"])
             assert attrs.get("alt"), "Images need alt text"
+        if tag == "script" and "src" in attrs:
+            self.assets.append(attrs["src"])
         if tag == "link":
             self.assets.append(attrs["href"])
 
@@ -29,13 +33,21 @@ class SiteTests(unittest.TestCase):
         page = Page()
         page.feed((ROOT / "index.html").read_text())
         self.assertFalse(page.duplicate_ids)
-        self.assertIn("#discover", page.links)
         self.assertIn("#home", page.links)
         for link in page.links:
             self.assertTrue(link.startswith("#"))
             self.assertIn(link[1:], page.ids)
         for asset in page.assets:
             self.assertTrue((ROOT / asset).is_file(), asset)
+    def test_novelty_gate_is_hidden_until_entry(self):
+        page = Page()
+        page.feed((ROOT / "index.html").read_text())
+        self.assertIn("hidden", page.elements["discover"][1])
+        self.assertIn("hidden", page.elements["password-gate"][1])
+        self.assertEqual(page.elements["world-password"][1]["type"], "password")
+        self.assertEqual(page.elements["open-gate"][0], "button")
+        self.assertIn("./gate.js", page.assets)
+        self.assertNotIn("#discover", page.links)
     def test_logo_and_reduced_motion(self):
         data = (ROOT / "LOGO.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")

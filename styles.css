@@ -50,3 +50,19 @@ h2{font-size:clamp(2rem,4vw,4rem);letter-spacing:-.05em;line-height:1.1;margin:3
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:40px;padding-bottom:85px}.hero-copy{max-width:none}.compass-scene{max-width:420px;grid-row:1}.hero-copy{text-align:center}.eyebrow{justify-content:center}.intro{margin:20px auto 24px}.zones{grid-template-columns:repeat(2,minmax(0,1fr))}.header{height:64px}.hero{min-height:calc(100svh - 64px)}}
 @media(max-width:480px){.header-note{display:none}.hero{padding-top:26px;gap:18px}.compass-scene{width:min(90%,300px)}.eyebrow{margin-bottom:15px;font-size:.7rem}h1{font-size:clamp(2.8rem,12vw,4rem)}.intro{font-size:1rem;line-height:1.5;margin:18px auto 22px}.hero-footer{font-size:.58rem}.zones{grid-template-columns:1fr}.discover{padding-top:50px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.enter{transition:none}.enter:hover{transform:none}}
+
+/* Novelty entrance gate; the original landing layout is retained. */
+[hidden]{display:none!important}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.password-gate{width:100%;max-width:400px;padding:20px;border:1px solid #7596a85c;border-radius:12px;background:#0a2033b3;text-align:left}
+.password-gate label{display:block;font-weight:750;color:var(--cream);margin-bottom:9px}
+.password-gate input{width:100%;padding:13px 14px;background:#102b40;color:var(--cream);border:1px solid #94b1bf;border-radius:7px;letter-spacing:.12em}
+.password-gate input[aria-invalid="true"]{border-color:var(--gold)}
+.password-feedback{margin:8px 0 12px;min-height:1.3em;color:var(--gold);font-size:.9rem;line-height:1.4}
+.gate-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.gate-actions .enter{gap:12px;padding:12px 16px}
+.gate-cancel{border:0;background:none;color:var(--muted);padding:12px}
+.gate-cancel:hover{color:var(--cream);text-decoration:underline}
+@media(max-width:850px){.password-gate{margin:0 auto}}

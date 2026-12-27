@@ -8,11 +8,12 @@
   <title>Alfie's World</title>
   <link rel="icon" href="./LOGO.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./gate.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header">
-    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> ALFIE'S WORLD</a>
+    <a class="brand" id="home-link" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> ALFIE'S WORLD</a>
     <span class="header-note">Think. Create. Discover.</span>
   </header>
   <main id="main">
@@ -21,7 +22,17 @@
         <p class="eyebrow"><span></span> Welcome, Alfie</p>
         <h1 id="welcome-title">Your world.<br><em>Your way.</em></h1>
         <p class="intro">A place for curious minds, big ideas and wonderful things yet to be imagined.</p>
-        <a class="enter" href="#discover">Enter your world <span aria-hidden="true">→</span></a>
+        <button type="button" class="enter" id="open-gate" aria-controls="password-gate">Enter your world <span aria-hidden="true">→</span></button>
+        <form id="password-gate" class="password-gate" hidden autocomplete="off">
+          <label for="world-password">Your secret password</label>
+          <input id="world-password" type="password" autocomplete="off" required aria-describedby="password-feedback">
+          <p id="password-feedback" class="password-feedback" role="status" aria-live="polite"></p>
+          <div class="gate-actions">
+            <button class="enter" type="submit">Unlock my world <span aria-hidden="true">→</span></button>
+            <button class="gate-cancel" type="button" id="cancel-gate">Cancel</button>
+          </div>
+        </form>
+        <noscript>Enable JavaScript to enter your world.</noscript>
       </div>
       <div class="compass-scene">
         <div class="orbital orbit-outer" aria-hidden="true"></div>
@@ -35,9 +46,9 @@
       </div>
       <div class="hero-footer"><span>IMAGINATION HAS NO LIMITS</span><span aria-hidden="true">✦</span></div>
     </section>
-    <section id="discover" class="discover" aria-labelledby="discover-title">
-      <a class="back" href="#home">← Back to the entrance</a>
-      <h2 id="discover-title">Where will curiosity take you?</h2>
+    <section id="discover" class="discover" aria-labelledby="discover-title" hidden>
+      <a class="back" id="back-home" href="#home">← Back to the entrance</a>
+      <h2 id="discover-title" tabindex="-1">Where will curiosity take you?</h2>
       <p>These are the first places we plan to build in your world.</p>
       <div class="zones">
         <article><span class="symbol" aria-hidden="true">∑</span><h3>Number Lab</h3><p>Explore patterns, puzzles and mathematical wonders.</p><small>Coming soon</small></article>
