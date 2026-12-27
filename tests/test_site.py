@@ -75,6 +75,15 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(page.elements["open-world-builder"][0], "button")
         self.assertIn("./world-builder.js", page.assets)
         self.assertLess(html.index('id="discover"'), html.index('id="world-builder"'))
+    def test_writers_workshop_is_inside_locked_activity_centre(self):
+        html = (ROOT / "index.html").read_text()
+        page = Page()
+        page.feed(html)
+        self.assertIn("hidden", page.elements["writers-workshop"][1])
+        self.assertEqual(page.elements["open-writers-workshop"][0], "button")
+        self.assertEqual(page.elements["writer-body"][0], "textarea")
+        self.assertIn("./writers-workshop.js", page.assets)
+        self.assertLess(html.index('id="discover"'), html.index('id="writers-workshop"'))
     def test_logo_and_reduced_motion(self):
         data = (ROOT / "LOGO.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
