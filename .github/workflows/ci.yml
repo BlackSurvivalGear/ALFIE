@@ -15,3 +15,5 @@ jobs:
         run: node --test tests/gate.test.cjs
       - name: Validate Number Lab puzzles and navigation
         run: node --test tests/number-lab.test.cjs
+      - name: Validate Creative Studio drawing and navigation
+        run: node --test tests/creative-studio.test.cjs

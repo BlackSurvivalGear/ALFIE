@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="./gate.js" defer></script>
   <script src="./number-lab.js" defer></script>
+  <script src="./creative-studio.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +55,7 @@
         <p>Choose an activity to explore.</p>
         <div class="zones">
           <article><span class="symbol" aria-hidden="true">∑</span><h3>Number Lab</h3><p>Explore patterns, puzzles and mathematical wonders.</p><button id="open-number-lab" class="zone-open" type="button">Open Number Lab <span aria-hidden="true">→</span></button></article>
-          <article><span class="symbol" aria-hidden="true">✎</span><h3>Creative Studio</h3><p>Draw, design and turn your ideas into pictures.</p><small>Coming soon</small></article>
+          <article><span class="symbol" aria-hidden="true">✎</span><h3>Creative Studio</h3><p>Draw, design and turn your ideas into pictures.</p><button id="open-creative-studio" class="zone-open" type="button">Open Creative Studio <span aria-hidden="true">→</span></button></article>
           <article><span class="symbol" aria-hidden="true">▦</span><h3>World Builder</h3><p>Plan, organise and create your own world.</p><small>Coming soon</small></article>
           <article><span class="symbol" aria-hidden="true">Aa</span><h3>Writer's Workshop</h3><p>Invent stories and bring them to life with words.</p><small>Coming soon</small></article>
         </div>
@@ -102,6 +103,67 @@
           <div class="lab-actions">
             <button type="button" class="lab-secondary" id="lab-hint" aria-controls="lab-hint-text" aria-expanded="false">Show hint</button>
             <button type="button" class="lab-secondary" id="lab-next">Next puzzle <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+      <section id="creative-studio" class="creative-studio" aria-labelledby="studio-title" hidden>
+        <button type="button" class="back lab-back" id="close-creative-studio">← All activities</button>
+        <div class="studio-header">
+          <h2 id="studio-title" tabindex="-1">Creative Studio</h2>
+          <p>Draw freely, invent patterns or build pictures one pixel at a time.</p>
+        </div>
+        <div class="studio-idea">
+          <div><strong>Try an idea</strong><p id="studio-idea" aria-live="polite">Design a planet with a symmetrical pattern.</p></div>
+          <button type="button" id="studio-new-idea" class="lab-secondary">New idea</button>
+        </div>
+        <div class="studio-workspace">
+          <aside class="studio-tools" aria-label="Drawing tools">
+            <label for="studio-mode">Canvas</label>
+            <select id="studio-mode"><option value="drawing">Free drawing</option><option value="pixels">Pixel art (24 × 16)</option></select>
+            <label for="studio-tool">Tool</label>
+            <select id="studio-tool">
+              <option value="brush">Pencil</option><option value="eraser">Eraser</option>
+              <option value="line">Straight line</option><option value="rectangle">Rectangle</option><option value="ellipse">Circle / oval</option>
+            </select>
+            <label for="studio-colour">Colour</label>
+            <div class="studio-palette" aria-label="Colour palette">
+              <button type="button" class="studio-swatch" data-colour="#162c40" style="--swatch:#162c40" aria-label="Navy" aria-pressed="true"></button>
+              <button type="button" class="studio-swatch" data-colour="#e5a52c" style="--swatch:#e5a52c" aria-label="Gold" aria-pressed="false"></button>
+              <button type="button" class="studio-swatch" data-colour="#24a69a" style="--swatch:#24a69a" aria-label="Teal" aria-pressed="false"></button>
+              <button type="button" class="studio-swatch" data-colour="#3468d4" style="--swatch:#3468d4" aria-label="Blue" aria-pressed="false"></button>
+              <button type="button" class="studio-swatch" data-colour="#e14d68" style="--swatch:#e14d68" aria-label="Pink" aria-pressed="false"></button>
+              <button type="button" class="studio-swatch" data-colour="#7b4ec4" style="--swatch:#7b4ec4" aria-label="Purple" aria-pressed="false"></button>
+              <button type="button" class="studio-swatch" data-colour="#428754" style="--swatch:#428754" aria-label="Green" aria-pressed="false"></button>
+              <button type="button" class="studio-swatch" data-colour="#f27b36" style="--swatch:#f27b36" aria-label="Orange" aria-pressed="false"></button>
+            </div>
+            <input id="studio-colour" type="color" value="#162c40" aria-label="Custom colour">
+            <div id="studio-size-control">
+              <label for="studio-size">Pencil size <output id="studio-size-value" for="studio-size">6</output></label>
+              <input id="studio-size" type="range" min="1" max="30" value="6">
+            </div>
+            <label for="studio-symmetry">Symmetry</label>
+            <select id="studio-symmetry"><option value="none">Off</option><option value="vertical">Left and right</option><option value="horizontal">Top and bottom</option><option value="both">Four-way</option></select>
+          </aside>
+          <div class="studio-paper">
+            <div class="studio-paper-bar">
+              <div class="studio-history">
+                <button id="studio-undo" type="button" class="lab-secondary" disabled>↶ Undo</button>
+                <button id="studio-redo" type="button" class="lab-secondary" disabled>↷ Redo</button>
+              </div>
+              <button type="button" id="studio-clear" class="lab-secondary">Clear canvas</button>
+            </div>
+            <div class="studio-canvas-wrap" id="studio-canvas-wrap">
+              <canvas id="studio-canvas" width="768" height="512" tabindex="0" aria-label="Creative drawing canvas" aria-describedby="studio-help">Your browser does not support drawing on canvas.</canvas>
+              <div id="studio-grid" class="studio-grid" hidden aria-hidden="true"></div>
+              <div id="studio-guide-v" class="studio-guide studio-guide-v" hidden aria-hidden="true"></div>
+              <div id="studio-guide-h" class="studio-guide studio-guide-h" hidden aria-hidden="true"></div>
+              <div id="studio-cursor" class="studio-cursor" hidden aria-hidden="true"></div>
+            </div>
+            <p id="studio-help" class="studio-help">Draw with your mouse, finger or stylus. Choose a tool or turn on symmetry.</p>
+            <div class="studio-footer">
+              <p id="studio-status" role="status" aria-live="polite">Your drawing stays here while this page is open.</p>
+              <button type="button" id="studio-save" class="enter">Save picture <span aria-hidden="true">↓</span></button>
+            </div>
           </div>
         </div>
       </section>

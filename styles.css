@@ -102,3 +102,41 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .lab-secondary{color:var(--cream);background:transparent;border:1px solid #7496a8;border-radius:7px;padding:11px 16px;font-weight:650}
 .lab-secondary:hover{background:#24465b}
 @media(max-width:520px){.lab-header{align-items:flex-start;flex-direction:column;gap:14px}.lab-progress{flex-direction:row;gap:10px;min-width:0;padding:8px 14px}.lab-controls{grid-template-columns:1fr}.lab-answer-row{flex-wrap:wrap}.lab-answer-row input{max-width:none}.lab-answer-row .enter{width:100%;justify-content:center}.lab-actions{gap:8px}}
+
+/* Creative Studio */
+.creative-studio{max-width:1160px;margin:24px auto 0}
+.studio-header h2{margin:16px 0 10px}
+.studio-header p{color:var(--muted);line-height:1.5;margin:0 0 24px}
+.studio-idea{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#142e42;border:1px solid #436375;border-radius:10px;padding:14px 18px;margin-bottom:18px}
+.studio-idea strong{color:var(--gold);font-size:.85rem}
+.studio-idea p{color:var(--cream);margin:5px 0 0;line-height:1.5}
+.studio-idea button{flex-shrink:0}
+.studio-workspace{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.studio-tools,.studio-paper{background:#142e42;border:1px solid #436375;border-radius:12px;padding:16px;min-width:0}
+.studio-tools label{display:block;font-size:.85rem;font-weight:750;color:var(--muted);margin:17px 0 7px}
+.studio-tools label:first-child{margin-top:0}
+.studio-tools select,.studio-tools input[type=color]{width:100%;min-height:42px;background:#102b40;color:var(--cream);border:1px solid #7496a8;border-radius:6px;padding:8px;font:inherit}
+.studio-tools input[type=color]{padding:4px;cursor:pointer}
+.studio-tools input[type=range]{width:100%;accent-color:var(--gold)}
+.studio-tools output{float:right;color:var(--gold)}
+.studio-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}
+.studio-swatch{height:34px;border:2px solid #c5d6df55;border-radius:6px;background:var(--swatch)}
+.studio-swatch[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
+.studio-paper-bar,.studio-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.studio-paper-bar{margin-bottom:12px}
+.studio-history{display:flex;gap:7px;flex-wrap:wrap}
+.studio-paper-bar button{padding:8px 12px;font-size:.9rem}
+.studio-paper-bar button:disabled{opacity:.38;cursor:default}
+.studio-canvas-wrap{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:7px;background:white;isolation:isolate}
+#studio-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#studio-canvas:focus-visible{outline:3px solid #22736e;outline-offset:-4px}
+.studio-grid,.studio-guide,.studio-cursor{position:absolute;pointer-events:none}
+.studio-grid{inset:0;background-image:linear-gradient(to right,#102b4033 1px,transparent 1px),linear-gradient(to bottom,#102b4033 1px,transparent 1px);background-size:calc(100% / 24) calc(100% / 16)}
+.studio-guide-v{top:0;bottom:0;left:50%;border-left:2px dashed #247e8a99}
+.studio-guide-h{left:0;right:0;top:50%;border-top:2px dashed #247e8a99}
+.studio-cursor{width:calc(100% / 24);height:calc(100% / 16);border:2px solid #102b40;box-shadow:inset 0 0 0 1px white}
+.studio-help,.studio-footer p{font-size:.85rem;color:var(--muted);line-height:1.5;margin:12px 0}
+.studio-footer p{flex:1;min-width:160px}
+.studio-footer .enter{padding:12px 16px;gap:12px}
+@media(max-width:850px){.studio-workspace{grid-template-columns:1fr}.studio-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;align-items:center}.studio-tools label,.studio-tools label:first-child{margin:0}.studio-tools .studio-palette{grid-column:1/-1;margin:0;grid-template-columns:repeat(8,1fr)}#studio-size-control{grid-column:1/-1}.studio-tools input[type=color]{grid-column:1/-1}.studio-tools label[for=studio-colour]{grid-column:1/-1}}
+@media(max-width:480px){.studio-tools,.studio-paper{padding:11px}.studio-idea{align-items:flex-start;flex-direction:column}.studio-paper-bar button{padding:8px}.studio-footer .enter{width:100%;justify-content:center}.studio-swatch{height:29px}}
