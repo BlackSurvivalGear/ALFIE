@@ -1,0 +1,13 @@
+name: Landing page checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate navigation and assets
+        run: python3 -m unittest discover -s tests -v
