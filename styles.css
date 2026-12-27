@@ -207,3 +207,35 @@ body:has(#discover:not([hidden])) .header{height:56px}
 @media(min-width:851px) and (min-height:600px){.world-map{width:min(100%,max(430px,calc(150svh - 380px)))}}
 @media(max-width:850px){.world-workspace{grid-template-columns:1fr}.world-tool-list{grid-template-columns:repeat(2,minmax(0,1fr))}.world-tool{font-size:.85rem}.world-tip{margin-top:8px}.world-map{min-width:406px}.world-stats{grid-template-columns:repeat(5,minmax(0,1fr))}.world-stats>div{padding:7px}.world-stats span{font-size:.7rem}}
 @media(max-width:480px){.world-header{align-items:stretch;flex-direction:column;gap:8px}.world-header label{max-width:none}.world-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.world-tool-list{gap:5px}.world-tool{grid-template-columns:20px minmax(0,1fr) auto;gap:4px;padding:6px}.world-tool[aria-pressed=true]{padding:5px}.world-tool-cost{font-size:.72rem}.world-board,.world-tools{padding:9px}}
+
+/* Writer's Workshop — compact, calm writing workspace */
+.writers-workshop{margin:0 auto;max-width:none}
+.writer-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.writer-header h2{font-size:clamp(1.8rem,3.3vw,2.9rem);margin:6px 0 5px;line-height:1.12}
+.writer-header p{font-size:.95rem;margin:0;color:var(--muted);line-height:1.45}
+.writer-header .enter,.writer-editor-bar .enter{padding:10px 14px;gap:8px;white-space:nowrap}
+.writer-workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:12px;align-items:start}
+.writer-sidebar,.writer-editor{background:#142e42;border:1px solid #436375;border-radius:10px;padding:13px;min-width:0}
+.writer-sidebar label,.writer-editor label{display:block;font-size:.83rem;color:var(--muted);font-weight:750;margin:0 0 6px}
+.writer-sidebar select,.writer-sidebar textarea,.writer-editor input,.writer-editor textarea{width:100%;padding:10px 12px;background:#102b40;color:var(--cream);border:1px solid #7496a8;border-radius:6px;font:inherit;line-height:1.45}
+.writer-sidebar select{margin-bottom:12px;min-height:42px}
+.writer-sidebar textarea,.writer-editor textarea{resize:vertical}
+.writer-prompt{background:#0d2538;border-left:3px solid var(--gold);padding:10px;margin:0 0 12px;border-radius:4px}
+.writer-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.writer-prompt strong{font-size:.85rem;color:var(--gold)}
+.writer-prompt button,.writer-delete-row button{font-size:.8rem;padding:7px 10px}
+.writer-prompt p,.writer-plan p,.writer-delete-row p{font-size:.85rem;line-height:1.5;color:var(--muted);margin:8px 0}
+.writer-plan{border-top:1px solid #436375;padding:10px 0}
+.writer-plan summary{cursor:pointer;font-weight:700;font-size:.9rem}
+.writer-plan textarea{margin-top:5px}
+.writer-delete-row{border-top:1px solid #436375;padding-top:10px}
+.writer-editor-top{margin-bottom:12px}
+.writer-editor input{font-size:1.15rem;font-weight:650}
+.writer-editor textarea{background:#fffdf5;color:#183043;outline-offset:3px;min-height:320px;height:max(320px,calc(100svh - 340px));font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.05rem,1.9vw,1.25rem);line-height:1.75;padding:clamp(14px,3vw,30px);tab-size:4;border:1px solid #d7cdab}
+.writer-editor textarea::placeholder{color:#6b7378}
+.writer-editor-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;flex-wrap:wrap}
+.writer-counts{display:flex;gap:15px;color:var(--muted);font-size:.86rem}
+.writer-counts strong{color:var(--teal);font-variant-numeric:tabular-nums}
+.writer-status{font-size:.8rem;line-height:1.4;color:var(--muted);margin:9px 0 0}
+@media(max-width:850px){.writer-workspace{grid-template-columns:1fr}.writer-sidebar{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-items:start}.writer-sidebar>label{grid-row:1}.writer-sidebar>select{grid-row:2;min-width:0}.writer-prompt,.writer-plan,.writer-delete-row{grid-column:1/-1}.writer-editor textarea{height:420px}}
+@media(max-width:480px){.writer-header{align-items:flex-start;flex-wrap:wrap}.writer-header h2{font-size:1.8rem}.writer-sidebar,.writer-editor{padding:10px}.writer-editor textarea{height:340px;min-height:270px}.writer-header .enter,.writer-editor-bar .enter{font-size:.85rem}.writer-counts{gap:10px}.writer-editor-bar{flex-wrap:wrap}}

@@ -19,3 +19,5 @@ jobs:
         run: node --test tests/creative-studio.test.cjs
       - name: Validate World Builder city planning and navigation
         run: node --test tests/world-builder.test.cjs
+      - name: Validate Writer's Workshop projects and navigation
+        run: node --test tests/writers-workshop.test.cjs

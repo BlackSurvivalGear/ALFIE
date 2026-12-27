@@ -12,6 +12,7 @@
   <script src="./number-lab.js" defer></script>
   <script src="./creative-studio.js" defer></script>
   <script src="./world-builder.js" defer></script>
+  <script src="./writers-workshop.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +59,7 @@
           <article><span class="symbol" aria-hidden="true">∑</span><h3>Number Lab</h3><p>Explore patterns, puzzles and mathematical wonders.</p><button id="open-number-lab" class="zone-open" type="button">Open Number Lab <span aria-hidden="true">→</span></button></article>
           <article><span class="symbol" aria-hidden="true">✎</span><h3>Creative Studio</h3><p>Draw, design and turn your ideas into pictures.</p><button id="open-creative-studio" class="zone-open" type="button">Open Creative Studio <span aria-hidden="true">→</span></button></article>
           <article><span class="symbol" aria-hidden="true">▦</span><h3>World Builder</h3><p>Plan, organise and create your own world.</p><button id="open-world-builder" class="zone-open" type="button">Open World Builder <span aria-hidden="true">→</span></button></article>
-          <article><span class="symbol" aria-hidden="true">Aa</span><h3>Writer's Workshop</h3><p>Invent stories and bring them to life with words.</p><small>Coming soon</small></article>
+          <article><span class="symbol" aria-hidden="true">Aa</span><h3>Writer's Workshop</h3><p>Invent stories and bring them to life with words.</p><button id="open-writers-workshop" class="zone-open" type="button">Open Writer's Workshop <span aria-hidden="true">→</span></button></article>
         </div>
       </div>
       <section id="number-lab" class="number-lab" aria-labelledby="lab-title" hidden>
@@ -198,6 +199,55 @@
             </div>
             <div class="world-map-scroll"><div id="world-map" class="world-map" role="group" aria-label="City map, 12 columns and 8 rows"></div></div>
             <p id="world-status" class="world-status" role="status" aria-live="polite">Choose a building tool to begin.</p>
+          </div>
+        </div>
+      </section>
+      <section id="writers-workshop" class="writers-workshop" aria-labelledby="writer-title" hidden>
+        <button type="button" class="back lab-back" id="close-writers-workshop">← All activities</button>
+        <div class="writer-header">
+          <div><h2 id="writer-title" tabindex="-1">Writer's Workshop</h2><p>Invent stories, explain ideas and create your own publications.</p></div>
+          <button type="button" class="enter" id="writer-new">+ New project</button>
+        </div>
+        <div class="writer-workspace">
+          <aside class="writer-sidebar" aria-label="Writing tools">
+            <label for="writer-project">My projects</label>
+            <select id="writer-project"></select>
+            <label for="writer-genre">Writing activity</label>
+            <select id="writer-genre">
+              <option value="story">Story</option><option value="article">Newspaper article</option>
+              <option value="report">Fact file / report</option><option value="instructions">Instructions</option><option value="free">Free writing</option>
+            </select>
+            <div class="writer-prompt">
+              <div class="writer-prompt-head"><strong>Writing inspiration</strong><button id="writer-next-prompt" class="lab-secondary" type="button">New idea</button></div>
+              <p id="writer-prompt" aria-live="polite"></p>
+            </div>
+            <details class="writer-plan">
+              <summary>Plan your writing</summary>
+              <p id="writer-plan-guide"></p>
+              <label for="writer-notes">Your notes (optional)</label>
+              <textarea id="writer-notes" rows="4" maxlength="5000" placeholder="Ideas, facts, characters, or steps…"></textarea>
+            </details>
+            <div class="writer-delete-row">
+              <button id="writer-delete" type="button" class="lab-secondary">Delete project</button>
+              <div id="writer-delete-confirm" hidden>
+                <p>Delete this project permanently?</p>
+                <button id="writer-delete-yes" class="lab-secondary" type="button">Delete</button>
+                <button id="writer-delete-no" class="lab-secondary" type="button">Cancel</button>
+              </div>
+            </div>
+          </aside>
+          <div class="writer-editor">
+            <div class="writer-editor-top">
+              <label for="writer-document-title">Title</label>
+              <input id="writer-document-title" type="text" maxlength="100" placeholder="Give your writing a title" autocomplete="off">
+            </div>
+            <label class="writer-body-label" for="writer-body">Your writing</label>
+            <textarea id="writer-body" maxlength="30000" spellcheck="true" placeholder="Start writing here…"></textarea>
+            <div class="writer-editor-bar">
+              <div class="writer-counts"><span><strong id="writer-words">0</strong> words</span><span><strong id="writer-paragraphs">0</strong> paragraphs</span></div>
+              <button type="button" id="writer-export" class="enter">Download text ↓</button>
+            </div>
+            <p id="writer-status" role="status" aria-live="polite" class="writer-status">Your projects are saved in this browser when storage is available.</p>
           </div>
         </div>
       </section>
